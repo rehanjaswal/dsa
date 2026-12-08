@@ -1,26 +1,27 @@
 #include <bits/stdc++.h>
 using namespace std;
 int elementsGreaterThanX(vector<int>& nums, int x) {
-    int l = 0, r = nums.size() - 1, ans = -1;
-    while(l <= r) {
-        int mid = (l + r) / 2;
+    sort(nums.begin(), nums.end());
+    int low = 0, high = nums.size() - 1, ans = -1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
         if (nums[mid] > x) {
             ans = mid;
-            r = mid - 1;
+            high = mid - 1;
         }
         else {
-            l = mid + 1;
+            low = mid + 1;
         }
     }
-    if (ans == -1) return 0;
-    return nums.size() - ans;
+    return nums.size() - ans;     // nums.size() - 1 - ans + 1
 }
 int main() {
-    int n, x;
-    cin >> n >> x;
+    int n;
+    cin >> n;
     vector<int> nums(n);
     for (int i = 0; i < n; i++) cin >> nums[i];
-
+    int x;
+    cin >> x;
     cout << elementsGreaterThanX(nums, x) << endl;
-return 0;
+    return 0;
 }
