@@ -1,8 +1,6 @@
-// TC -> O(n * log(stalls[n - 1] - stalls[0]))
 #include <bits/stdc++.h>
 using namespace std;
-
-int isValid(vector<int>& stalls, int k, int gap) {
+bool isValid(vector<int>& stalls, int k, int gap) {
     int n = stalls.size(), cowsPlaced = 1, prevCow = stalls[0];
     for (int i = 1; i < n; i++) {
         if (stalls[i] - prevCow >= gap) {
@@ -12,11 +10,12 @@ int isValid(vector<int>& stalls, int k, int gap) {
     }
     return (cowsPlaced >= k);
 }
-
 int aggressiveCows(vector<int>& stalls, int k) {
-    int n = stalls.size(), low = 0, high = stalls[n - 1] - stalls[0], ans = -1;
+    sort(stalls.begin(), stalls.end());
+    int n = stalls.size();
+    int low = 1, high = stalls[n - 1] - stalls[0], ans = -1; // the minimum distance between two cows can be 1, and max can be last element vs first element (in sorted array)
     while (low <= high) {
-        int mid = (low + high) / 2;
+        int mid = low + (high - low) / 2;
         if (isValid(stalls, k, mid)) {
             ans = mid;
             low = mid + 1;
@@ -27,13 +26,14 @@ int aggressiveCows(vector<int>& stalls, int k) {
     }
     return ans;
 }
-
 int main() {
-    int n, k;
-    cin >> n >> k;
+    int n;
+    cin >> n;
     vector<int> stalls(n);
     for (int i = 0; i < n; i++) cin >> stalls[i];
+    int k;
+    cin >> k;
 
     cout << aggressiveCows(stalls, k) << endl;
-return 0;
+    return 0;
 }
