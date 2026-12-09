@@ -16,13 +16,12 @@ bool isValid(vector<int>& boards, int k, long long timeLimit) {
     return (painters <= k);
 }
 
-int paintersPartition(vector<int>& boards, int k) {
+long long paintersPartition(vector<int>& boards, int k) {
     long long low = *max_element(boards.begin(), boards.end());
     long long high = accumulate(boards.begin(), boards.end(), 0LL);
-    long long ans = high;
-
+    long long ans = -1;
     while (low <= high) {
-        long long mid = (low + high) / 2;
+        long long mid = low + (high - low) / 2;
         if (isValid(boards, k, mid)) {
             ans = mid;
             high = mid - 1;
@@ -34,11 +33,12 @@ int paintersPartition(vector<int>& boards, int k) {
     return ans;
 }
 int main() {
-    int n, k;
-    cin >> n >> k;
+    int n;
+    cin >> n;
     vector<int> boards(n);
     for (int i = 0; i < n; i++) cin >> boards[i];
-
+    int k;
+    cin >> k;   
     cout << paintersPartition(boards, k) << endl;
-return 0;
+    return 0;
 }
