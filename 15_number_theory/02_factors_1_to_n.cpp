@@ -1,18 +1,19 @@
 #include <bits/stdc++.h>
 using namespace std;
 void solve() {
-    int N;
-    cin >> N;
-    vector<vector<int>> factors(N + 1);
-    for (int i = 1; i <= N; i++) {
-        for (int j = i; j <= N; j += i) {
+    int n;
+    cin >> n;
+    vector<vector<int>> factors(n + 1);
+    for (int i = 1; i <= n; i++) {
+        for (int j = i; j <= n; j += i) {
             factors[j].push_back(i);
         }
     }
-    for (int i = 1; i <= N; i++) {
+
+    for (int i = 1; i <= n; i++) {
         cout << i << " -> ";
-        for (int factor : factors[i]) {
-            cout << factor << " ";
+        for (int x : factors[i]) {
+            cout << x << " ";
         }
         cout << endl;
     }
@@ -21,3 +22,5 @@ int main() {
     solve();
     return 0;
 }
+
+// TC -> O(N * log(N))

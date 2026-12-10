@@ -19,8 +19,11 @@
 // return 0;
 // }
 
-// optimal approach -> reduce SC from N logN to N
-// TC is still O(N logN)
+// optimal approach -> reduce SC from n logn to n
+
+// TC is still gonna be O(n logn) tho.
+
+
 #include <bits/stdc++.h>
 using namespace std;
 void solve() {
