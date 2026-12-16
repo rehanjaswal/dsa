@@ -6,20 +6,23 @@ bool isPrime(int factorCount) {
 void primes() {
     int n;
     cin >> n;
-    vector<int> factors(n + 1);
+    vector<int> factorCount(n + 1);
     for (int i = 1; i <= n; i++) {
         for (int j = i; j <= n; j += i) {
-            factors[j]++;
+            // i is a factor of j
+            factorCount[j]++;
         }
     }
-    cout << "primes from 1 to " << n << " are - ";
+    cout << "primes from 1 to " << n << " are -> " << endl;
     for (int i = 1; i <= n; i++) {
-        if (isPrime(factors[i])) {
+        if (isPrime(factorCount[i])) {
             cout << i << " ";
         }
     }
 }
 int main() {
     primes();
-return 0;
+    return 0;
 }
+
+// TC -> O(n * logn) and SC -> O(n)
