@@ -42,3 +42,5 @@ int main() {
     primeFactorisation(n);
     return 0;
 }
+
+// TC -> O(n log(logn)) and SC -> O(n)
