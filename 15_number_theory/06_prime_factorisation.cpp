@@ -19,16 +19,15 @@
 #include <bits/stdc++.h>
 using namespace std;
 void primeFactorisation(int n) {
-    // build spf array
     vector<int> spf(n + 1);
+    // prime if spf[i] = i
     for (int i = 2; i <= n; i++) {
-        // mark all numbers as prime
-        spf[i] = i;
+        spf[i] = i;     // mark all elements as prime
     }
     for (int i = 2; i * i <= n; i++) {
-        if (spf[i] == i) { // if prime
-            for (int j = i * i; j <= n; j += i) {
-                spf[j] = min(spf[j], i);
+        if (spf[i] == i) { // if i is prime
+            for (int j = i * i; j <= n; j += i) { // go to its multiples
+                spf[j] = min(spf[j], i);    
             }
         }
     }
@@ -36,11 +35,10 @@ void primeFactorisation(int n) {
         cout << spf[n] << " ";
         n /= spf[n];
     }
-    cout << "\n";
 }
 int main() {
     int n;
     cin >> n;
     primeFactorisation(n);
-return 0;
+    return 0;
 }
