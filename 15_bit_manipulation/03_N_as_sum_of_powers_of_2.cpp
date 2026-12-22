@@ -19,3 +19,5 @@ int main() {
     cout << "\n";
     return 0;
 }
+
+// TC -> O(logN) and SC -> O(1)
